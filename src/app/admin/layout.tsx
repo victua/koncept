@@ -8,10 +8,8 @@ import {
   Users,
   Briefcase,
   Layers,
-  Settings,
   LogOut,
   ChevronRight,
-  Menu,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -27,6 +25,7 @@ import {
   SidebarTrigger,
   SidebarInset,
 } from "@/components/ui/sidebar"
+import { SeedDataButton } from "./seed-data"
 
 export default function AdminLayout({
   children,
@@ -45,10 +44,10 @@ export default function AdminLayout({
   return (
     <SidebarProvider>
       <div className="flex min-h-screen w-full bg-slate-50 dark:bg-slate-950">
-        <Sidebar className="border-r border-border/50">
+        <Sidebar className="border-r border-border/50 rounded-none">
           <SidebarHeader className="border-b px-6 py-4">
             <Link href="/" className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded bg-secondary font-headline text-lg font-bold text-primary">
+              <div className="flex h-8 w-8 items-center justify-center rounded-none bg-secondary font-headline text-lg font-bold text-primary">
                 K
               </div>
               <span className="font-headline font-bold tracking-tight text-foreground">Admin Hub</span>
@@ -63,8 +62,8 @@ export default function AdminLayout({
                     isActive={pathname === item.href}
                     tooltip={item.name}
                     className={cn(
-                      "transition-all",
-                      pathname === item.href ? "bg-secondary text-primary hover:bg-secondary/80" : "hover:bg-accent"
+                      "transition-all rounded-none",
+                      pathname === item.href ? "bg-secondary text-primary hover:bg-secondary/80 font-bold" : "hover:bg-accent"
                     )}
                   >
                     <Link href={item.href}>
@@ -76,8 +75,9 @@ export default function AdminLayout({
               ))}
             </SidebarMenu>
           </SidebarContent>
-          <SidebarFooter className="border-t p-4">
-            <Button variant="ghost" className="w-full justify-start gap-2 text-destructive hover:bg-destructive/10" asChild>
+          <SidebarFooter className="border-t p-4 space-y-2">
+            <SeedDataButton />
+            <Button variant="ghost" className="w-full justify-start gap-2 text-destructive hover:bg-destructive/10 rounded-none" asChild>
               <Link href="/">
                 <LogOut className="h-4 w-4" />
                 <span>Logout</span>
@@ -87,15 +87,15 @@ export default function AdminLayout({
         </Sidebar>
         <SidebarInset>
           <header className="sticky top-0 z-30 flex h-16 items-center border-b bg-background/95 px-6 backdrop-blur">
-            <SidebarTrigger className="mr-4" />
+            <SidebarTrigger className="mr-4 rounded-none" />
             <div className="flex-1">
-              <h2 className="text-sm font-semibold text-muted-foreground">Koncepts Agency</h2>
+              <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-widest">Koncepts Agency</h2>
             </div>
             <div className="flex items-center gap-4">
-              <Button variant="outline" size="sm" className="hidden sm:flex" asChild>
+              <Button variant="outline" size="sm" className="hidden sm:flex rounded-none" asChild>
                 <Link href="/" target="_blank">View Live Site</Link>
               </Button>
-              <div className="h-8 w-8 rounded-full bg-secondary text-primary flex items-center justify-center font-bold">
+              <div className="h-8 w-8 rounded-none bg-secondary text-primary flex items-center justify-center font-bold">
                 AD
               </div>
             </div>

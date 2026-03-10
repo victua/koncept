@@ -1,8 +1,9 @@
 export const firebaseConfig = {
-  "projectId": "studio-7611549336-303de",
-  "appId": "1:404706895285:web:320bf51a8561ae0f5f65fc",
-  "apiKey": "AIzaSyDLofqTZAulwLm6WgUpD5fX_WMwQxtuLak",
-  "authDomain": "studio-7611549336-303de.firebaseapp.com",
-  "measurementId": "",
-  "messagingSenderId": "404706895285"
+  apiKey: "AIzaSyBH7z4Uazj5bsOWf6-mcUMk83YPWHqUcbA",
+  authDomain: "konceptske.firebaseapp.com",
+  projectId: "konceptske",
+  storageBucket: "konceptske.firebasestorage.app",
+  messagingSenderId: "540432955313",
+  appId: "1:540432955313:web:76bb98a965764161d06f90",
+  measurementId: "G-HKGEG58ZSD"
 };
