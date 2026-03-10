@@ -58,7 +58,7 @@ export default function AboutPage() {
                    </div>
                 </div>
               </div>
-              <div className="relative aspect-square rounded-3xl overflow-hidden border border-white/10">
+              <div className="relative aspect-square rounded-none overflow-hidden border border-white/10">
                 <Image 
                   src={PlaceHolderImages.find(i => i.id === 'project-2')!.imageUrl} 
                   alt="Koncepts Team at work" 
@@ -85,8 +85,8 @@ export default function AboutPage() {
                 { icon: ShieldCheck, title: "Quality", desc: "In-house production ensures world-class standards." },
                 { icon: Users2, title: "Partnership", desc: "We don't work for you, we work with you." }
               ].map((value, i) => (
-                <div key={i} className="p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-secondary/50 transition-colors text-center group">
-                  <div className="mx-auto h-12 w-12 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <div key={i} className="p-8 rounded-none bg-white/5 border border-white/10 hover:border-secondary/50 transition-colors text-center group">
+                  <div className="mx-auto h-12 w-12 rounded-none bg-secondary/10 text-secondary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                     <value.icon size={24} />
                   </div>
                   <h3 className="text-xl font-bold text-white mb-2">{value.title}</h3>

@@ -46,7 +46,7 @@ export default function ContactPage() {
                 
                 <div className="space-y-6">
                   <div className="flex items-center gap-4">
-                    <div className="h-12 w-12 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center">
+                    <div className="h-12 w-12 rounded-none bg-secondary/10 text-secondary flex items-center justify-center">
                       <Mail size={24} />
                     </div>
                     <div>
@@ -56,7 +56,7 @@ export default function ContactPage() {
                   </div>
                   
                   <div className="flex items-center gap-4">
-                    <div className="h-12 w-12 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center">
+                    <div className="h-12 w-12 rounded-none bg-secondary/10 text-secondary flex items-center justify-center">
                       <Phone size={24} />
                     </div>
                     <div>
@@ -66,7 +66,7 @@ export default function ContactPage() {
                   </div>
                   
                   <div className="flex items-center gap-4">
-                    <div className="h-12 w-12 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center">
+                    <div className="h-12 w-12 rounded-none bg-secondary/10 text-secondary flex items-center justify-center">
                       <MapPin size={24} />
                     </div>
                     <div>
@@ -77,23 +77,23 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-8 shadow-2xl backdrop-blur-lg">
+              <div className="bg-white/5 border border-white/10 rounded-none p-8 shadow-2xl backdrop-blur-lg">
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-widest text-white/40">Full Name</label>
-                    <Input required className="bg-white/5 border-white/10 h-12 focus:border-secondary" placeholder="Jane Doe" />
+                    <Input required className="bg-white/5 border-white/10 h-12 rounded-none focus:border-secondary" placeholder="Jane Doe" />
                   </div>
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-widest text-white/40">Email Address</label>
-                    <Input required type="email" className="bg-white/5 border-white/10 h-12 focus:border-secondary" placeholder="jane@example.com" />
+                    <Input required type="email" className="bg-white/5 border-white/10 h-12 rounded-none focus:border-secondary" placeholder="jane@example.com" />
                   </div>
                   
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-widest text-white/40">Message</label>
-                    <Textarea required className="bg-white/5 border-white/10 min-h-[150px] focus:border-secondary" placeholder="How can we help you?" />
+                    <Textarea required className="bg-white/5 border-white/10 min-h-[150px] rounded-none focus:border-secondary" placeholder="How can we help you?" />
                   </div>
                   
-                  <Button type="submit" className="w-full h-14 text-lg font-bold" variant="secondary" disabled={isSubmitting}>
+                  <Button type="submit" className="w-full h-14 text-lg font-bold rounded-none" variant="secondary" disabled={isSubmitting}>
                     {isSubmitting ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Send className="mr-2 h-5 w-5" />}
                     Send Message
                   </Button>

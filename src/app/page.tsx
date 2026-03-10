@@ -40,10 +40,10 @@ export default function Home() {
                 One partner, zero friction.
               </p>
               <div className="flex flex-col gap-4 pt-4 sm:flex-row">
-                <Button size="lg" className="h-14 px-8 text-lg font-bold" variant="secondary" asChild>
+                <Button size="lg" className="h-14 px-8 text-lg font-bold rounded-none" variant="secondary" asChild>
                   <Link href="/contact">Discuss Your Project</Link>
                 </Button>
-                <Button size="lg" className="h-14 px-8 text-lg font-bold" variant="outline" asChild>
+                <Button size="lg" className="h-14 px-8 text-lg font-bold rounded-none" variant="outline" asChild>
                   <Link href="/portfolio">View Our Work</Link>
                 </Button>
               </div>
@@ -62,8 +62,8 @@ export default function Home() {
             </div>
             
             <div className="grid gap-8 md:grid-cols-2">
-              <div className="group relative overflow-hidden rounded-2xl bg-primary-foreground/5 p-1 transition-all hover:bg-primary-foreground/10">
-                <div className="relative h-64 overflow-hidden rounded-xl">
+              <div className="group relative overflow-hidden rounded-none bg-primary-foreground/5 p-1 transition-all hover:bg-primary-foreground/10">
+                <div className="relative h-64 overflow-hidden rounded-none">
                   <Image
                     src={digitalImg.imageUrl}
                     alt={digitalImg.description}
@@ -93,8 +93,8 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="group relative overflow-hidden rounded-2xl bg-primary-foreground/5 p-1 transition-all hover:bg-primary-foreground/10">
-                <div className="relative h-64 overflow-hidden rounded-xl">
+              <div className="group relative overflow-hidden rounded-none bg-primary-foreground/5 p-1 transition-all hover:bg-primary-foreground/10">
+                <div className="relative h-64 overflow-hidden rounded-none">
                   <Image
                     src={mediaImg.imageUrl}
                     alt={mediaImg.description}
@@ -132,7 +132,7 @@ export default function Home() {
           <div className="container mx-auto px-4">
             <div className="flex flex-col items-center gap-16 lg:flex-row">
               <div className="flex-1 space-y-8">
-                <div className="inline-flex items-center gap-2 rounded-full bg-secondary/10 px-4 py-1 text-sm font-bold text-secondary uppercase tracking-wider">
+                <div className="inline-flex items-center gap-2 rounded-none bg-secondary/10 px-4 py-1 text-sm font-bold text-secondary uppercase tracking-wider">
                   The Advantage
                 </div>
                 <h2 className="font-headline text-4xl font-bold text-white md:text-6xl">
@@ -141,8 +141,8 @@ export default function Home() {
                 <p className="text-xl text-white/70">
                   Most agencies outsource their production. We own ours. This integrated model allows us to move faster, maintain higher quality, and reduce costs for our clients.
                 </p>
-                <div className="flex items-center gap-4 rounded-xl bg-white/5 p-6">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
+                <div className="flex items-center gap-4 rounded-none bg-white/5 p-6">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-none bg-secondary text-primary">
                     <Zap size={32} />
                   </div>
                   <div>
@@ -153,23 +153,22 @@ export default function Home() {
               </div>
               <div className="grid flex-1 grid-cols-2 gap-4">
                 <div className="space-y-4">
-                  <div className="h-64 rounded-2xl bg-white/5 p-8 text-center flex flex-col items-center justify-center">
+                  <div className="h-64 rounded-none bg-white/5 p-8 text-center flex flex-col items-center justify-center">
                     <Trophy className="mb-4 text-secondary" size={48} />
                     <span className="text-4xl font-black text-white">98%</span>
                     <span className="text-white/60 uppercase text-xs font-bold tracking-widest mt-2">Client Retention</span>
                   </div>
-                  <div className="h-48 rounded-2xl bg-secondary p-8 text-center flex flex-col items-center justify-center">
-                    <Users className="mb-2 text-primary" size={40} />
+                  <div className="h-48 rounded-none bg-secondary p-8 text-center flex flex-col items-center justify-center">
                     <span className="text-3xl font-black text-primary">4X</span>
                     <span className="text-primary/70 uppercase text-[10px] font-bold tracking-widest mt-1">Engagement Lift</span>
                   </div>
                 </div>
                 <div className="space-y-4 pt-8">
-                  <div className="h-48 rounded-2xl bg-white/10 p-8 text-center flex flex-col items-center justify-center">
+                  <div className="h-48 rounded-none bg-white/10 p-8 text-center flex flex-col items-center justify-center">
                     <span className="text-3xl font-black text-white">24/7</span>
                     <span className="text-white/60 uppercase text-xs font-bold tracking-widest mt-2">Support Uptime</span>
                   </div>
-                  <div className="h-64 rounded-2xl bg-white/5 p-8 text-center flex flex-col items-center justify-center border border-white/10">
+                  <div className="h-64 rounded-none bg-white/5 p-8 text-center flex flex-col items-center justify-center border border-white/10">
                     <span className="text-4xl font-black text-secondary">500+</span>
                     <span className="text-white/60 uppercase text-xs font-bold tracking-widest mt-2">Projects Delivered</span>
                   </div>
@@ -198,7 +197,7 @@ export default function Home() {
               {[1, 2, 3].map(i => {
                 const img = PlaceHolderImages.find(img => img.id === `project-${i}`)!;
                 return (
-                  <Link href={`/portfolio/project-${i}`} key={i} className="group relative h-[450px] overflow-hidden rounded-2xl">
+                  <Link href={`/portfolio/project-${i}`} key={i} className="group relative h-[450px] overflow-hidden rounded-none">
                     <Image
                       src={img.imageUrl}
                       alt={img.description}

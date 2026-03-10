@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-4">
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded bg-secondary font-headline text-lg font-bold text-primary">
+              <div className="flex h-8 w-8 items-center justify-center rounded-none bg-secondary font-headline text-lg font-bold text-primary">
                 K
               </div>
               <span className="font-headline text-lg font-bold tracking-tight">CONCEPTS</span>
@@ -37,9 +37,9 @@ export function Footer() {
           <div>
             <h4 className="mb-4 font-headline text-sm font-bold uppercase tracking-widest text-secondary">Follow Us</h4>
             <div className="flex gap-4">
-              <Link href="#" className="rounded-full bg-white/5 p-2 hover:bg-secondary hover:text-primary transition-all"><Instagram size={18} /></Link>
-              <Link href="#" className="rounded-full bg-white/5 p-2 hover:bg-secondary hover:text-primary transition-all"><Linkedin size={18} /></Link>
-              <Link href="#" className="rounded-full bg-white/5 p-2 hover:bg-secondary hover:text-primary transition-all"><Twitter size={18} /></Link>
+              <Link href="#" className="rounded-none bg-white/5 p-2 hover:bg-secondary hover:text-primary transition-all"><Instagram size={18} /></Link>
+              <Link href="#" className="rounded-none bg-white/5 p-2 hover:bg-secondary hover:text-primary transition-all"><Linkedin size={18} /></Link>
+              <Link href="#" className="rounded-none bg-white/5 p-2 hover:bg-secondary hover:text-primary transition-all"><Twitter size={18} /></Link>
             </div>
           </div>
         </div>

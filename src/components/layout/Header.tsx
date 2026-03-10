@@ -6,7 +6,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-background/80 backdrop-blur-md">
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded bg-secondary font-headline text-2xl font-bold text-primary">
+          <div className="flex h-10 w-10 items-center justify-center rounded-none bg-secondary font-headline text-2xl font-bold text-primary">
             K
           </div>
           <span className="font-headline text-xl font-bold tracking-tight text-white">
@@ -21,7 +21,7 @@ export function Header() {
           <Link href="/contact" className="text-sm font-medium text-white/70 transition-colors hover:text-secondary">Contact</Link>
         </nav>
         <div className="flex items-center gap-4">
-          <Button asChild variant="secondary" className="font-semibold">
+          <Button asChild variant="secondary" className="font-semibold rounded-none">
             <Link href="/start-project">Start a Project</Link>
           </Button>
         </div>
