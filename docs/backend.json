@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "Lead": {
@@ -267,6 +268,23 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "Invoice": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Invoice",
+      "type": "object",
+      "description": "Represents a bill issued to a client for agency services.",
+      "properties": {
+        "id": { "type": "string" },
+        "clientName": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "sent", "paid", "overdue"] },
+        "dueDate": { "type": "string", "format": "date" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "clientName", "amount", "status", "dueDate", "createdAt"]
     }
   },
   "auth": {
@@ -284,7 +302,7 @@
           "schema": {
             "$ref": "#/backend/entities/AdminUser"
           },
-          "description": "Stores administrator profile data such as email and display name. This collection is for profile management, not directly for authorization. Access is restricted to the owner for read/update, and to 'admin' roles for creating/deleting records.",
+          "description": "Stores administrator profile data such as email and display name.",
           "params": [
             {
               "name": "adminUserId",
@@ -300,7 +318,7 @@
           "schema": {
             "$ref": "#/backend/entities/AdminUser"
           },
-          "description": "Dedicated collection for 'admin' role-based access control. The existence of a document here grants 'admin' permissions for the corresponding 'adminUserId' without requiring 'get()' calls in security rules. Read access is public (for self-verification), while create/delete is restricted to existing 'admin' roles.",
+          "description": "Dedicated collection for 'admin' role-based access control.",
           "params": [
             {
               "name": "adminUserId",
@@ -316,7 +334,7 @@
           "schema": {
             "$ref": "#/backend/entities/AdminUser"
           },
-          "description": "Dedicated collection for 'editor' role-based access control. The existence of a document here grants 'editor' permissions for the corresponding 'adminUserId' without requiring 'get()' calls in security rules. Read access is public (for self-verification), while create/delete is restricted to 'admin' roles.",
+          "description": "Dedicated collection for 'editor' role-based access control.",
           "params": [
             {
               "name": "adminUserId",
@@ -332,7 +350,7 @@
           "schema": {
             "$ref": "#/backend/entities/Lead"
           },
-          "description": "Stores client lead information submitted via the public contact form. Documents are publicly writable (for new submissions) but can only be read, updated, or deleted by users with 'admin' or 'editor' roles.",
+          "description": "Stores client lead information submitted via the public contact form.",
           "params": [
             {
               "name": "leadId",
@@ -348,7 +366,7 @@
           "schema": {
             "$ref": "#/backend/entities/InternalNote"
           },
-          "description": "Subcollection for internal notes associated with a specific lead. Access is restricted to users with 'admin' or 'editor' roles, inheriting the security posture of the parent lead. Includes denormalized 'adminUserId' for display purposes, indicating who created the note.",
+          "description": "Subcollection for internal notes associated with a specific lead.",
           "params": [
             {
               "name": "leadId",
@@ -368,7 +386,7 @@
           "schema": {
             "$ref": "#/backend/entities/PortfolioProject"
           },
-          "description": "Stores projects for the agency's public portfolio. Documents are publicly readable to showcase work, but creation, updates, and deletion are restricted to users with 'admin' or 'editor' roles.",
+          "description": "Stores projects for the agency's public portfolio.",
           "params": [
             {
               "name": "projectId",
@@ -384,7 +402,7 @@
           "schema": {
             "$ref": "#/backend/entities/Service"
           },
-          "description": "Stores descriptions and details of services offered by the agency. Documents are publicly readable to display services, but creation, updates, and deletion are restricted to users with 'admin' or 'editor' roles.",
+          "description": "Stores descriptions and details of services offered by the agency.",
           "params": [
             {
               "name": "serviceId",
@@ -392,8 +410,24 @@
             }
           ]
         }
+      },
+      {
+        "path": "/invoices/{invoiceId}",
+        "definition": {
+          "entityName": "Invoice",
+          "schema": {
+            "$ref": "#/backend/entities/Invoice"
+          },
+          "description": "Stores client invoices. Read/Write restricted to admin and editor roles.",
+          "params": [
+            {
+              "name": "invoiceId",
+              "description": "The unique identifier for an invoice."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore structure is designed to adhere strictly to the core design principles of Authorization Independence, Structural Segregation, and DBAC, ensuring robust security and easy debuggability. \n\n**Authorization Independence (CRITICAL):** Authorization checks explicitly avoid `get()` calls in security rules. For example, administrator roles are managed using dedicated 'existence' collections (`/roles_admin/{adminUserId}`). A user's admin status is determined by checking for the *existence* of their UID in `/roles_admin`, not by reading a 'role' field from their `/admin_users` profile. This allows for atomic operations (e.g., creating a lead and its first internal note in a batch) without complex rule dependencies, and significantly simplifies rule logic.\n\n**Structural Segregation & QAPs:**\n*   **Public Content:** `portfolio_projects` and `services` collections are designed for public read access. All documents within these collections share the same security posture, allowing straightforward `allow read: if true` rules. This inherently supports Query as Authorization Policies (QAPs) as any `list` operation on these collections will return only publicly available data, as intended.\n*   **Admin-Only Content:** The `leads` collection and its `internal_notes` subcollection are strictly segregated for authenticated administrative access. All documents in these collections share the 'admin/editor' security posture. This means `list` operations on `/leads` will only succeed for authenticated and authorized users, aligning with QAP. The `internal_notes` subcollection continues the hierarchical access model for data owned by the parent `Lead` and accessible only to specific roles.\n\n**DBAC:** User roles (admin, editor) are implicitly managed through the existence of documents in `/roles_admin/{adminUserId}` and `/roles_editor/{adminUserId}` collections, rather than custom claims or direct role fields in the main `/admin_users` profile documents. This simplifies rules to mere `exists()` checks against `request.auth.uid`.\n\n**Denormalization:** The role collections (`/roles_admin`, `/roles_editor`) are a form of denormalization, explicitly separating authorization flags from the main user data to achieve Authorization Independence. While `InternalNote` includes `adminUserId`, this is for display purposes (who wrote the note), not for authorization itself, as the parent `Lead`'s security context (admin-only) already dictates access.\n\n**Data Clarity:** Explicit state modeling for leads (`status: 'new'`, `'contacted'`, etc.) is supported. Naming conventions are consistent, using plural collection names (e.g., `leads`, `portfolio_projects`) and descriptive wildcards (e.g., `{leadId}`, `{projectId}`)."
+    "reasoning": "The Firestore structure is updated to include a Finance module with a dedicated 'invoices' collection, secured via the established role-based access control system."
   }
 }

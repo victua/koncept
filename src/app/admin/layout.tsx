@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -10,6 +11,7 @@ import {
   Layers,
   LogOut,
   ChevronRight,
+  CircleDollarSign,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -37,6 +39,7 @@ export default function AdminLayout({
   const navItems = [
     { name: "Dashboard", icon: LayoutDashboard, href: "/admin" },
     { name: "CRM (Leads)", icon: Users, href: "/admin/crm" },
+    { name: "Finance", icon: CircleDollarSign, href: "/admin/finance" },
     { name: "Portfolio", icon: Briefcase, href: "/admin/portfolio" },
     { name: "Services", icon: Layers, href: "/admin/services" },
   ]

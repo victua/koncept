@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from "react"
@@ -38,6 +39,15 @@ export function SeedDataButton() {
         { id: 'l2', name: 'Mike Chen', email: 'mike@dev.io', projectType: 'Digital', message: 'We need help with SEO dominance.', status: 'qualified', createdAt: new Date().toISOString() },
       ]
       leads.forEach(l => batch.set(doc(firestore, 'leads', l.id), l))
+
+      // Seed Invoices
+      const invoices = [
+        { id: 'inv_1', clientName: 'TechFlow', amount: 15000, status: 'paid', dueDate: '2024-05-15', description: 'Digital Overhaul Phase 1', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+        { id: 'inv_2', clientName: 'EstateView', amount: 8500, status: 'sent', dueDate: '2024-06-20', description: 'Cinematic Brand Film', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+        { id: 'inv_3', clientName: 'GlobalEvents', amount: 12000, status: 'overdue', dueDate: '2024-04-10', description: 'Livestream Summit Production', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+        { id: 'inv_4', clientName: 'MusicLive', amount: 5000, status: 'paid', dueDate: '2024-03-01', description: 'Concert Livestream', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+      ]
+      invoices.forEach(inv => batch.set(doc(firestore, 'invoices', inv.id), inv))
 
       await batch.commit()
       toast({ title: "Database Seeded Successfully!" })

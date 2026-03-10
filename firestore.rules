@@ -1,3 +1,4 @@
+
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -16,22 +17,7 @@ service cloud.firestore {
      * - Private CRM: /leads and /leads/{id}/internal_notes are restricted to staff (admins/editors).
      * - User Profiles: /admin_users contains profile metadata for staff.
      * - Role Management: /roles_admin and /roles_editor manage permissions via document existence.
-     *
-     * KEY SECURITY DECISIONS:
-     * 1. DBAC Pattern: Permission checks (isAdmin, isEditor) are performed by checking for the existence
-     *    of the user's UID in specific role collections.
-     * 2. Public Leads: Lead creation is allowed for any authenticated user (including anonymous)
-     *    to facilitate a public contact form, while reading/management is restricted to staff.
-     * 3. Immutability: Critical relational fields (like leadId or adminUserId) are enforced as
-     *    immutable during updates.
-     * 4. Relational Integrity: In this prototyping phase, we enforce that document 'id' fields
-     *    match their Firestore path parameters to ensure data consistency.
-     *
-     * DENORMALIZATION FOR AUTHORIZATION:
-     * - Staff roles are denormalized into specific paths (/roles_admin/{uid}) to allow for fast,
-     *   non-recursive exists() checks in every rule.
-     * - Internal notes store the 'adminUserId' for auditing, while the parent lead's existence
-     *   acts as the primary security context.
+     * - Finance: /invoices is restricted to staff (admins/editors).
      */
 
     // --- HELPER FUNCTIONS ---
@@ -56,22 +42,12 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    // `isExistingOwner` was unused and has been removed.
-
-    // Changed `isStaffUpdate` to accept `resource` as a parameter to resolve "Invalid variable name: resource." warning.
     function isStaffUpdate(currentResource) {
       return isStaff() && currentResource != null;
     }
 
     // --- COLLECTION RULES ---
 
-    /**
-     * @description Rules for AdminUser profiles. Owners can manage their profile; Admins have full control.
-     * @path /admin_users/{adminUserId}
-     * @allow (get) If user is the profile owner or an administrator.
-     * @deny (create) If the user is not an administrator.
-     * @principle Restricts profile management to the owner and higher-level staff.
-     */
     match /admin_users/{adminUserId} {
       allow get, list: if isOwner(adminUserId) || isAdmin();
       allow create: if isAdmin() && request.resource.data.id == adminUserId;
@@ -79,86 +55,45 @@ service cloud.firestore {
       allow delete: if isAdmin() && resource != null;
     }
 
-    /**
-     * @description Existence-based collection for Admin roles. Read access is public for verification.
-     * @path /roles_admin/{adminUserId}
-     * @allow (create) Only if the requesting user is already an administrator.
-     * @deny (update) Writes are strictly controlled to prevent privilege escalation.
-     * @principle DBAC pattern for efficient permission checking.
-     */
     match /roles_admin/{adminUserId} {
       allow get, list: if true;
       allow create, update, delete: if isAdmin();
     }
 
-    /**
-     * @description Existence-based collection for Editor roles. Read access is public for verification.
-     * @path /roles_editor/{adminUserId}
-     * @allow (list) All users can verify staff status.
-     * @deny (delete) If the requesting user is not an administrator.
-     * @principle Segregates role definitions from user profiles for security independence.
-     */
     match /roles_editor/{adminUserId} {
       allow get, list: if true;
       allow create, update, delete: if isAdmin();
     }
 
-    /**
-     * @description Publicly writable leads for contact form submission. Management restricted to staff.
-     * @path /leads/{leadId}
-     * @allow (create) Any authenticated user (including anonymous) can submit a lead.
-     * @deny (get) If the user is not an admin or editor.
-     * @principle Secure public submission with restricted administrative visibility.
-     */
     match /leads/{leadId} {
       allow get, list: if isStaff();
-      // Changed to pass `resource` parameter to `isStaffUpdate`.
       allow create: if isSignedIn() && request.resource.data.id == leadId;
       allow update, delete: if isStaffUpdate(resource);
     }
 
-    /**
-     * @description Internal notes for staff tracking on specific leads.
-     * @path /leads/{leadId}/internal_notes/{noteId}
-     * @allow (create) Any staff member can add notes to a lead.
-     * @deny (create) If adminUserId in data does not match the requester's UID.
-     * @principle Inherits security posture of parent lead, restricted to staff only.
-     */
     match /leads/{leadId}/internal_notes/{noteId} {
       allow get, list: if isStaff();
       allow create: if isStaff() && request.resource.data.adminUserId == request.auth.uid;
-      // Changed to pass `resource` parameter to `isStaffUpdate`.
       allow update: if isStaffUpdate(resource) && request.resource.data.adminUserId == resource.data.adminUserId;
       allow delete: if isStaffUpdate(resource);
     }
 
-    /**
-     * @description Publicly viewable portfolio projects. Management restricted to staff.
-     * @path /portfolio_projects/{projectId}
-     * @allow (list) Public read access for the website portfolio.
-     * @deny (create) Non-staff users trying to add projects.
-     * @principle Public consumption with staff-only content management.
-     */
     match /portfolio_projects/{projectId} {
       allow get, list: if true;
       allow create: if isStaff() && request.resource.data.id == projectId;
-      // Changed to pass `resource` parameter to `isStaffUpdate`.
       allow update, delete: if isStaffUpdate(resource);
     }
 
-    /**
-     * @description Publicly viewable agency services. Management restricted to staff.
-     * @path /services/{serviceId}
-     * @allow (get) Public read access for the services page.
-     * @deny (update) Unauthorized users trying to change service descriptions.
-     * @principle Ensures agency service information remains public but tamper-proof.
-     */
     match /services/{serviceId} {
       allow get, list: if true;
       allow create: if isStaff() && request.resource.data.id == serviceId;
-      // Changed to pass `resource` parameter to `isStaffUpdate`.
       allow update, delete: if isStaffUpdate(resource);
     }
 
+    match /invoices/{invoiceId} {
+      allow get, list: if isStaff();
+      allow create: if isStaff() && request.resource.data.id == invoiceId;
+      allow update, delete: if isStaffUpdate(resource);
+    }
   }
 }
