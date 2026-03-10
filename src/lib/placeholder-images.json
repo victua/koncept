@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Abstract tech background with dark blue tones",
+      "imageUrl": "https://picsum.photos/seed/khero/1920/1080",
+      "imageHint": "abstract technology"
+    },
+    {
+      "id": "digital-solutions",
+      "description": "Web development and coding workspace",
+      "imageUrl": "https://picsum.photos/seed/kdigital/800/600",
+      "imageHint": "web development"
+    },
+    {
+      "id": "media-solutions",
+      "description": "Professional video camera on a gimbal",
+      "imageUrl": "https://picsum.photos/seed/kmedia/800/600",
+      "imageHint": "cinematic camera"
+    },
+    {
+      "id": "livestream-authority",
+      "description": "Multi-camera production studio setup",
+      "imageUrl": "https://picsum.photos/seed/klive/800/600",
+      "imageHint": "broadcasting studio"
+    },
+    {
+      "id": "project-1",
+      "description": "A sleek modern website interface",
+      "imageUrl": "https://picsum.photos/seed/kp1/1200/800",
+      "imageHint": "modern interface"
+    },
+    {
+      "id": "project-2",
+      "description": "Behind the scenes of a commercial shoot",
+      "imageUrl": "https://picsum.photos/seed/kp2/1200/800",
+      "imageHint": "film production"
+    },
+    {
+      "id": "project-3",
+      "description": "A high-end product photography shot",
+      "imageUrl": "https://picsum.photos/seed/kp3/1200/800",
+      "imageHint": "product photography"
+    }
+  ]
 }
