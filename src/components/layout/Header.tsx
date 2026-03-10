@@ -22,7 +22,7 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-4">
           <Button asChild variant="secondary" className="font-semibold">
-            <Link href="/contact">Start a Project</Link>
+            <Link href="/start-project">Start a Project</Link>
           </Button>
         </div>
       </div>

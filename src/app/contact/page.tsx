@@ -6,7 +6,6 @@ import { Footer } from "@/components/layout/Footer"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
 import { Mail, Phone, MapPin, Send, Loader2 } from "lucide-react"
 
@@ -41,8 +40,8 @@ export default function ContactPage() {
               
               <div className="space-y-8">
                 <div>
-                  <h1 className="font-headline text-5xl font-black text-white">Start the <span className="text-secondary">Conversation.</span></h1>
-                  <p className="mt-4 text-xl text-white/60">Ready to leverage the integrated power of Koncepts? Let's discuss your next project.</p>
+                  <h1 className="font-headline text-5xl font-black text-white">Get in <span className="text-secondary">Touch.</span></h1>
+                  <p className="mt-4 text-xl text-white/60">For general inquiries, partnerships, or just to say hello, use the form below.</p>
                 </div>
                 
                 <div className="space-y-6">
@@ -72,7 +71,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="text-sm font-bold uppercase tracking-widest text-secondary/70">Studio Location</p>
-                      <p className="text-lg text-white">Westlands, Nairobi, Kenya</p>
+                      <p className="text-lg text-white">Nairobi, Kenya</p>
                     </div>
                   </div>
                 </div>
@@ -80,40 +79,23 @@ export default function ContactPage() {
 
               <div className="bg-white/5 border border-white/10 rounded-2xl p-8 shadow-2xl backdrop-blur-lg">
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-widest text-white/40">Full Name</label>
-                      <Input required className="bg-white/5 border-white/10 h-12 focus:border-secondary" placeholder="Jane Doe" />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-widest text-white/40">Email Address</label>
-                      <Input required type="email" className="bg-white/5 border-white/10 h-12 focus:border-secondary" placeholder="jane@example.com" />
-                    </div>
-                  </div>
-                  
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-widest text-white/40">Project Type</label>
-                    <Select required>
-                      <SelectTrigger className="bg-white/5 border-white/10 h-12">
-                        <SelectValue placeholder="What are you looking for?" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="digital">Digital Solutions (Web/SEO/PPC)</SelectItem>
-                        <SelectItem value="media">Media Production (Video/Photo)</SelectItem>
-                        <SelectItem value="livestream">Livestream Authority</SelectItem>
-                        <SelectItem value="integrated">Full Integrated Project</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <label className="text-xs font-bold uppercase tracking-widest text-white/40">Full Name</label>
+                    <Input required className="bg-white/5 border-white/10 h-12 focus:border-secondary" placeholder="Jane Doe" />
+                  </div>
+                  <div className="space-y-2">
+                    <label className="text-xs font-bold uppercase tracking-widest text-white/40">Email Address</label>
+                    <Input required type="email" className="bg-white/5 border-white/10 h-12 focus:border-secondary" placeholder="jane@example.com" />
                   </div>
                   
                   <div className="space-y-2">
                     <label className="text-xs font-bold uppercase tracking-widest text-white/40">Message</label>
-                    <Textarea required className="bg-white/5 border-white/10 min-h-[150px] focus:border-secondary" placeholder="Tell us about your goals..." />
+                    <Textarea required className="bg-white/5 border-white/10 min-h-[150px] focus:border-secondary" placeholder="How can we help you?" />
                   </div>
                   
                   <Button type="submit" className="w-full h-14 text-lg font-bold" variant="secondary" disabled={isSubmitting}>
                     {isSubmitting ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Send className="mr-2 h-5 w-5" />}
-                    Send Inquiry
+                    Send Message
                   </Button>
                 </form>
               </div>
