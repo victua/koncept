@@ -1,0 +1,399 @@
+{
+  "entities": {
+    "Lead": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Lead",
+      "type": "object",
+      "description": "Represents a potential client lead captured through the contact form on the Koncepts website.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Lead entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The full name of the person submitting the lead."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the person submitting the lead.",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "The phone number of the person submitting the lead. This field is optional."
+        },
+        "projectType": {
+          "type": "string",
+          "description": "The type of project the lead is interested in, as selected from the contact form."
+        },
+        "message": {
+          "type": "string",
+          "description": "The detailed message or inquiry from the lead."
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the lead (e.g., 'new', 'contacted', 'qualified', 'closed').",
+          "format": "enum"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the lead was submitted.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the lead's information was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "projectType",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    },
+    "InternalNote": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "InternalNote",
+      "type": "object",
+      "description": "Represents an internal note added by Koncepts staff for a specific client lead.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the internal note."
+        },
+        "leadId": {
+          "type": "string",
+          "description": "Reference to the Lead entity this note is associated with. (Relationship: Lead 1:N InternalNote)"
+        },
+        "adminUserId": {
+          "type": "string",
+          "description": "Reference to the AdminUser who created this note. (Relationship: AdminUser 1:N InternalNote)"
+        },
+        "note": {
+          "type": "string",
+          "description": "The content of the internal note."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the internal note was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "leadId",
+        "adminUserId",
+        "note",
+        "createdAt"
+      ]
+    },
+    "PortfolioProject": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PortfolioProject",
+      "type": "object",
+      "description": "Represents a project showcased in the agency's portfolio.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PortfolioProject entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the portfolio project."
+        },
+        "slug": {
+          "type": "string",
+          "description": "A URL-friendly identifier for the project, typically derived from the title for dynamic routing."
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of the project (e.g., 'Digital', 'Media', 'Livestream') for filtering purposes."
+        },
+        "clientName": {
+          "type": "string",
+          "description": "The name of the client for whom the project was completed."
+        },
+        "projectDate": {
+          "type": "string",
+          "description": "The completion date of the project.",
+          "format": "date"
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the project, which may include rich text content."
+        },
+        "coverImageUrl": {
+          "type": "string",
+          "description": "The URL to the main cover image for the project, typically hosted in Firebase Storage.",
+          "format": "uri"
+        },
+        "galleryImageUrls": {
+          "type": "array",
+          "description": "An array of URLs to additional gallery images for the project, hosted in Firebase Storage.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "videoUrl": {
+          "type": "string",
+          "description": "An optional URL for an embedded video related to the project (e.g., YouTube or Vimeo).",
+          "format": "uri"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the project was created in the system.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the project's information was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "category",
+        "clientName",
+        "projectDate",
+        "description",
+        "coverImageUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Service": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Service",
+      "type": "object",
+      "description": "Represents a service offered by Koncepts, including main pillars and sub-services.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Service entity (e.g., 'digital-solutions', 'livestream-authority')."
+        },
+        "title": {
+          "type": "string",
+          "description": "The display title of the service (e.g., 'Digital Solutions', 'Search Dominance')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the service offering."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "The URL to the featured image or icon associated with the service.",
+          "format": "uri"
+        },
+        "slug": {
+          "type": "string",
+          "description": "A URL-friendly identifier for the service."
+        },
+        "parentServiceId": {
+          "type": "string",
+          "description": "Reference to a parent Service entity if this is a sub-service (e.g., 'SEO' would have 'Digital Solutions' as a parent). (Relationship: Service 1:N Service)"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "A numerical value used to define the display order of services on the website."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the service content was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the service content was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "imageUrl",
+        "slug",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AdminUser",
+      "type": "object",
+      "description": "Represents a Koncepts staff member with access to the admin dashboard, primarily for role management.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the AdminUser, corresponding to the Firebase Authentication User ID (UID)."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the administrator, used for authentication.",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The display name of the administrator."
+        },
+        "role": {
+          "type": "string",
+          "description": "The role of the administrator (e.g., 'admin', 'editor', 'viewer'), which dictates their access and permissions within the dashboard.",
+          "format": "enum"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the admin user record was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the admin user record was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/admin_users/{adminUserId}",
+        "definition": {
+          "entityName": "AdminUser",
+          "schema": {
+            "$ref": "#/backend/entities/AdminUser"
+          },
+          "description": "Stores administrator profile data such as email and display name. This collection is for profile management, not directly for authorization. Access is restricted to the owner for read/update, and to 'admin' roles for creating/deleting records.",
+          "params": [
+            {
+              "name": "adminUserId",
+              "description": "The unique Firebase Authentication User ID (UID) of the administrator."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{adminUserId}",
+        "definition": {
+          "entityName": "AdminUser",
+          "schema": {
+            "$ref": "#/backend/entities/AdminUser"
+          },
+          "description": "Dedicated collection for 'admin' role-based access control. The existence of a document here grants 'admin' permissions for the corresponding 'adminUserId' without requiring 'get()' calls in security rules. Read access is public (for self-verification), while create/delete is restricted to existing 'admin' roles.",
+          "params": [
+            {
+              "name": "adminUserId",
+              "description": "The unique Firebase Authentication User ID (UID) of the administrator with 'admin' privileges."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_editor/{adminUserId}",
+        "definition": {
+          "entityName": "AdminUser",
+          "schema": {
+            "$ref": "#/backend/entities/AdminUser"
+          },
+          "description": "Dedicated collection for 'editor' role-based access control. The existence of a document here grants 'editor' permissions for the corresponding 'adminUserId' without requiring 'get()' calls in security rules. Read access is public (for self-verification), while create/delete is restricted to 'admin' roles.",
+          "params": [
+            {
+              "name": "adminUserId",
+              "description": "The unique Firebase Authentication User ID (UID) of the administrator with 'editor' privileges."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/leads/{leadId}",
+        "definition": {
+          "entityName": "Lead",
+          "schema": {
+            "$ref": "#/backend/entities/Lead"
+          },
+          "description": "Stores client lead information submitted via the public contact form. Documents are publicly writable (for new submissions) but can only be read, updated, or deleted by users with 'admin' or 'editor' roles.",
+          "params": [
+            {
+              "name": "leadId",
+              "description": "The unique identifier for a specific client lead."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/leads/{leadId}/internal_notes/{noteId}",
+        "definition": {
+          "entityName": "InternalNote",
+          "schema": {
+            "$ref": "#/backend/entities/InternalNote"
+          },
+          "description": "Subcollection for internal notes associated with a specific lead. Access is restricted to users with 'admin' or 'editor' roles, inheriting the security posture of the parent lead. Includes denormalized 'adminUserId' for display purposes, indicating who created the note.",
+          "params": [
+            {
+              "name": "leadId",
+              "description": "The unique identifier of the parent client lead."
+            },
+            {
+              "name": "noteId",
+              "description": "The unique identifier for a specific internal note."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/portfolio_projects/{projectId}",
+        "definition": {
+          "entityName": "PortfolioProject",
+          "schema": {
+            "$ref": "#/backend/entities/PortfolioProject"
+          },
+          "description": "Stores projects for the agency's public portfolio. Documents are publicly readable to showcase work, but creation, updates, and deletion are restricted to users with 'admin' or 'editor' roles.",
+          "params": [
+            {
+              "name": "projectId",
+              "description": "The unique identifier for a specific portfolio project."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/services/{serviceId}",
+        "definition": {
+          "entityName": "Service",
+          "schema": {
+            "$ref": "#/backend/entities/Service"
+          },
+          "description": "Stores descriptions and details of services offered by the agency. Documents are publicly readable to display services, but creation, updates, and deletion are restricted to users with 'admin' or 'editor' roles.",
+          "params": [
+            {
+              "name": "serviceId",
+              "description": "The unique identifier for a specific service offered by the agency."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to adhere strictly to the core design principles of Authorization Independence, Structural Segregation, and DBAC, ensuring robust security and easy debuggability. \n\n**Authorization Independence (CRITICAL):** Authorization checks explicitly avoid `get()` calls in security rules. For example, administrator roles are managed using dedicated 'existence' collections (`/roles_admin/{adminUserId}`). A user's admin status is determined by checking for the *existence* of their UID in `/roles_admin`, not by reading a 'role' field from their `/admin_users` profile. This allows for atomic operations (e.g., creating a lead and its first internal note in a batch) without complex rule dependencies, and significantly simplifies rule logic.\n\n**Structural Segregation & QAPs:**\n*   **Public Content:** `portfolio_projects` and `services` collections are designed for public read access. All documents within these collections share the same security posture, allowing straightforward `allow read: if true` rules. This inherently supports Query as Authorization Policies (QAPs) as any `list` operation on these collections will return only publicly available data, as intended.\n*   **Admin-Only Content:** The `leads` collection and its `internal_notes` subcollection are strictly segregated for authenticated administrative access. All documents in these collections share the 'admin/editor' security posture. This means `list` operations on `/leads` will only succeed for authenticated and authorized users, aligning with QAP. The `internal_notes` subcollection continues the hierarchical access model for data owned by the parent `Lead` and accessible only to specific roles.\n\n**DBAC:** User roles (admin, editor) are implicitly managed through the existence of documents in `/roles_admin/{adminUserId}` and `/roles_editor/{adminUserId}` collections, rather than custom claims or direct role fields in the main `/admin_users` profile documents. This simplifies rules to mere `exists()` checks against `request.auth.uid`.\n\n**Denormalization:** The role collections (`/roles_admin`, `/roles_editor`) are a form of denormalization, explicitly separating authorization flags from the main user data to achieve Authorization Independence. While `InternalNote` includes `adminUserId`, this is for display purposes (who wrote the note), not for authorization itself, as the parent `Lead`'s security context (admin-only) already dictates access.\n\n**Data Clarity:** Explicit state modeling for leads (`status: 'new'`, `'contacted'`, etc.) is supported. Naming conventions are consistent, using plural collection names (e.g., `leads`, `portfolio_projects`) and descriptive wildcards (e.g., `{leadId}`, `{projectId}`)."
+  }
+}
